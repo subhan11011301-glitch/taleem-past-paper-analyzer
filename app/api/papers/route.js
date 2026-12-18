@@ -5,7 +5,7 @@ import { getAuthSession } from "@/lib/auth";
 import Subject from "@/models/Subject";
 import Paper from "@/models/Paper";
 import { analyzePaperSchema } from "@/lib/validators";
-import { extractQuestionsFromPaper } from "@/lib/ai";
+import { extractQuestionsFromPaper, formatAIErrorResponse } from "@/lib/ai";
 
 export const dynamic = "force-dynamic";
 
@@ -89,10 +89,10 @@ export async function POST(request) {
     );
   } catch (error) {
     console.error("[POST /api/papers] Error:", error);
-    const message =
-      error?.message?.includes("AI_API_KEY")
-        ? error.message
-        : "Failed to analyze past paper. Check your AI API key and try again.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    const { status, message, code } = formatAIErrorResponse(
+      error,
+      "analyze the past paper"
+    );
+    return NextResponse.json({ error: message, code }, { status });
   }
 }

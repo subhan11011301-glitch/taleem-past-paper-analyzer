@@ -10,7 +10,7 @@ A full-stack Next.js (App Router, JavaScript/JSX, Tailwind CSS) web application 
 - **Database:** MongoDB + Mongoose (cached serverless connection via `global._mongoose`)
 - **Authentication:** NextAuth v4 (Google OAuth + Credentials with `bcryptjs`, role-based JWT/session)
 - **Validation:** Zod
-- **AI:** `@google/genai` (`gemini-3.5-flash-lite` by default)
+- **AI:** `@google/genai` (`gemini-2.5-flash` by default)
 - **Charts & Icons:** Recharts, Lucide React
 
 ## Local Setup
@@ -34,7 +34,7 @@ A full-stack Next.js (App Router, JavaScript/JSX, Tailwind CSS) web application 
    - `GOOGLE_CLIENT_ID` & `GOOGLE_CLIENT_SECRET`: Google Cloud OAuth 2.0 Web Client credentials (add `<NEXTAUTH_URL>/api/auth/callback/google` as an Authorized Redirect URI)
    - `ADMIN_EMAIL`: Email address automatically assigned the `"admin"` role on Google login or Credentials registration
    - `AI_API_KEY`: Google AI Studio Gemini API key
-   - `AI_MODEL`: `gemini-3.5-flash-lite`
+   - `AI_MODEL`: `gemini-2.5-flash`
 
 3. Run the development server:
 

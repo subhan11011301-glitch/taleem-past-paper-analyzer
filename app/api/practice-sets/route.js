@@ -6,7 +6,7 @@ import Subject from "@/models/Subject";
 import Paper from "@/models/Paper";
 import PracticeSet from "@/models/PracticeSet";
 import { practiceSetSchema } from "@/lib/validators";
-import { generatePracticeQuestions } from "@/lib/ai";
+import { generatePracticeQuestions, formatAIErrorResponse } from "@/lib/ai";
 
 export const dynamic = "force-dynamic";
 
@@ -95,10 +95,10 @@ export async function POST(request) {
     );
   } catch (error) {
     console.error("[POST /api/practice-sets] Error:", error);
-    const message =
-      error?.message?.includes("AI_API_KEY")
-        ? error.message
-        : "Failed to generate practice set. Check your AI API key and try again.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    const { status, message, code } = formatAIErrorResponse(
+      error,
+      "generate the practice set"
+    );
+    return NextResponse.json({ error: message, code }, { status });
   }
 }
