@@ -55,7 +55,7 @@ const PaperSchema = new mongoose.Schema({
   },
   modelVersion: {
     type: String,
-    default: "gemini-2.5-flash",
+    default: "gemini-3.5-flash-lite",
   },
   feedbackAccurate: {
     type: Boolean,
